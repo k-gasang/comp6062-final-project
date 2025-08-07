@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>COMP-6062 Final Project</title>
+        <!--Bootstrap stylesheet-->
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"> 
+        <!--Custom stylesheet-->
+        <link rel="stylesheet" href="css/styles.css">
+    </head>
+    <body class="container">
+        <div id="app">
+            <h1>Kenneth Gasang 1210858</h1><br><br>
+            <div class = "row"> <!--1x4 grid with one grid as empty space-->
+                    <!--Module 1-->
+                    <div class="col-md-3 module">
+                        <h2>Random User Profile Module</h2><br>
+                        <p class="alignCenter">
+                            <img :src="profileModule.user_profile.avatar_url" alt="User Avatar" class="img-fluid"><br><br>
+                            Name - {{ profileModule.user_profile.first_name }} {{ profileModule.user_profile.last_name }}<br>
+                            Age - {{ profileModule.user_profile.age }}<br><br>
+                            <button @click="fetchProfileModule()">Next User Profile</button><br><br>
+                        </p>
+                    </div>
+                    <!--Module 2-->
+                    <div class="col-md-3 module">
+                        <h2>Weather Module</h2><br>
+                        <p class="alignCenter">
+                                <label>Enter City: </label>
+                                <input class="weatherInput" v-model="weatherModule.weather_data.location.city" placeholder ="London"><br><br>
+                                <label>Enter Province: </label>
+                                <input class="weatherInput" v-model="weatherModule.weather_data.location.region" placeholder ="Ontario"><br><br>
+                                <label>Enter Country: </label>
+                                <input class="weatherInput" v-model="weatherModule.weather_data.location.country" placeholder ="Canada"><br><br>
+                        </p>
+                        <p class="alignCenter">
+                            Temperature: {{ weatherModule.weather_data.temperature }}<br>
+                            Wind Speed: {{ weatherModule.weather_data.wind_speed }}<br>
+                            Description: {{ weatherModule.weather_data.weather_description }}<br><br>
+                            <button @click="fetchWeatherModule()">Get Weather Data</button><br><br>
+                        </p>
+                    </div>
+                    <!--Module 3-->
+                    <div class="col-md-3 module">
+                        <h2>Dictionary Module</h2><br>
+                        <p class="alignCenter">
+                        Enter Word: 
+                        <input class="dictionaryInput" v-model="dictionaryModule.word" placeholder="Enter a word"><br><br>
+                        <button  @click="fetchDictionaryModule()">Define Word</button><br><br>
+                        <h3>Phonetic</h3>
+                        {{ dictionaryModule.phonetic }}<br><br>
+                        <h3>Definition</h3>
+                        {{ dictionaryModule.definition }}<br>
+                        
+                        </p>
+                    </div>
+            </div>
+        </div>
+            <!-- Vue JS -->
+            <script src="https://unpkg.com/vue@3.4.31/dist/vue.global.js"></script>
+            <!-- Custom JS -->
+            <script src="scripts/app.js"></script>
+    </body>
+    <footer>
+        &copy; 2025 Kenneth Gasang
+    </footer>
+</html>
